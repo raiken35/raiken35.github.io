@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.askyapp.asky",
+      "sha256_cert_fingerprints": [
+        "69:21:95:E0:28:C5:87:65:25:BE:C8:A1:EF:22:BC:84:1C:DC:16:F1:3E:C6:68:A3:7D:5F:3E:88:E2:AD:24:13"
+      ]
+    }
+  }
+]

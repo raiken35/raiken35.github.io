@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["DN7453YXVL.com.askyapp.asky"],
+        "components": [{ "/": "/davet*" }]
+      }
+    ]
+  }
+}

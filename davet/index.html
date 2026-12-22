@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Asky'ye davetlisin</title>
+<meta property="og:title" content="Asky'ye davetlisin">
+<meta property="og:description" content="Dolabını telefonuna taşı, her sabah kombin önerin hazır olsun.">
+<meta property="og:image" content="https://raiken35.github.io/davet/icon.png">
+<style>
+  :root { color-scheme: light dark; --text:#111; --muted:#5f5f5f; --line:#dcdcdc; --bg:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --text:#f2f2f2; --muted:#a3a3a3; --line:#333; --bg:#111; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:420px; margin:0 auto; padding:48px 24px; text-align:center; }
+  img { width:88px; height:88px; border-radius:20px; }
+  h1 { font-size:26px; line-height:1.2; margin:20px 0 8px; }
+  p { margin:0; color:var(--muted); }
+  #kutu { margin:28px 0; padding:18px; border:1px solid var(--line); border-radius:18px; }
+  #kod { display:block; margin:4px 0 12px; font-size:32px; font-weight:700; letter-spacing:4px; color:var(--text); }
+  a, button { display:block; width:100%; min-height:50px; margin-top:12px; padding:13px; border:1px solid var(--text); border-radius:999px; background:none; color:var(--text); font:inherit; font-weight:600; text-decoration:none; cursor:pointer; }
+  .dolu { background:var(--text); color:var(--bg); }
+  small { display:block; margin-top:24px; color:var(--muted); font-size:14px; }
+  [hidden] { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="Asky">
+  <h1 data-t="title">Asky'ye davetlisin</h1>
+  <p data-t="lead">Dolabını telefonuna taşı, her sabah kombin önerin hazır olsun.</p>
+  <div id="kutu" hidden>
+    <p data-t="code">Davet kodun</p>
+    <span id="kod"></span>
+    <button id="kopyala" type="button" data-t="copy">Kodu kopyala</button>
+  </div>
+  <a id="ios" class="dolu" href="https://testflight.apple.com/join/aYhywzyf" data-t="ios">iPhone'a indir</a>
+  <a id="android" class="dolu" hidden data-t="android">Android'e indir</a>
+  <p id="android-yok" hidden data-t="androidSoon">Android sürümü için seni davet eden arkadaşından indirme linkini iste.</p>
+  <a id="ac" data-t="open">Asky zaten yüklü, aç</a>
+  <small data-t="how">Kurduktan sonra bu linke bir daha dokun, kod kendiliğinden yazılır. İstersen Profil'deki "Arkadaşını davet et" bölümüne elle de yazabilirsin.</small>
+</main>
+<script>
+  // Her yeni APK'da güncellenir; boşken Android düğmesi yerine açıklama görünür.
+  var ANDROID_URL = '';
+  var EN = {
+    title: "You're invited to Asky",
+    lead: 'Bring your closet to your phone and get outfit ideas every morning.',
+    code: 'Your invite code',
+    copy: 'Copy code',
+    copied: 'Copied',
+    ios: 'Get it on iPhone',
+    android: 'Get it on Android',
+    androidSoon: 'For the Android version, ask the friend who invited you for the download link.',
+    open: 'I already have Asky, open it',
+    how: 'After installing, tap this link again and the code fills in by itself. You can also type it under "Invite a friend" in Profile.'
+  };
+  var english = !/^tr/i.test(navigator.language || 'tr');
+  if (english) {
+    document.documentElement.lang = 'en';
+    document.title = EN.title;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = EN[el.dataset.t]; });
+  }
+  var byId = function (id) { return document.getElementById(id); };
+  var code = (new URLSearchParams(location.search).get('kod') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length > 12) code = '';
+  if (code) {
+    byId('kod').textContent = code;
+    byId('kutu').hidden = false;
+    byId('kopyala').onclick = function () {
+      navigator.clipboard.writeText(code).then(function () {
+        byId('kopyala').textContent = english ? EN.copied : 'Kopyalandı';
+      }).catch(function () { getSelection().selectAllChildren(byId('kod')); });
+    };
+  }
+  byId('ac').href = 'asky://davet' + (code ? '?kod=' + code : '');
+  if (/Android/i.test(navigator.userAgent)) {
+    byId('ios').hidden = true;
+    byId('android').href = ANDROID_URL;
+    byId('android').hidden = !ANDROID_URL;
+    byId('android-yok').hidden = !!ANDROID_URL;
+  }
+</script>
+</body>
+</html>
